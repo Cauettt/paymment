@@ -1,0 +1,23 @@
+package com.unifor.paymment.factories;
+
+import com.unifor.paymment.exceptions.PaymentException;
+import com.unifor.paymment.interfaces.PaymentStrategy;
+import com.unifor.paymment.strategies.CreditCardPayment;
+
+public class PaymentFactory {
+    public static PaymentStrategy createPayment(String type, String... params) throws PaymentException {
+       switch (type.toLowerCase()){
+           case "creditcard":
+               if(params.length < 4) {
+                   throw new PaymentException("Dados do cartão incompletos");
+               }
+                   return new CreditCardPayment(params[0], params[1],params[2],params[3]);
+
+           case "pix":
+
+
+                   }
+
+       }
+    }
+}
